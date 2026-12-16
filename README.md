@@ -1,6 +1,6 @@
-# Tienda en línea — HU-01
+# Forno — Personalización de pizza (HU-01)
 
-Personalización de pizza por tamaño, masa e ingredientes adicionales.
+Aplicación Flask para elegir tamaño, masa e ingredientes adicionales, consultar el precio en tiempo real y añadir la pizza al carrito.
 
 ## Estructura
 
@@ -10,19 +10,18 @@ TiendaEnLineaAlpha/
 ├── database.py
 ├── requirements.txt
 ├── services/
-│   ├── __init__.py
 │   └── pizza.py
 ├── templates/
 │   └── personalizacion.html
 ├── static/
-│   ├── css/
-│   │   └── styles.css
-│   └── js/
-│       └── personalizacion.js
-├── tests/
-│   └── unit/
-│       └── test_pizza.py
-└── README.md
+│   ├── css/styles.css
+│   ├── js/personalizacion.js
+│   └── img/pizza.svg
+└── tests/
+    ├── unit/
+    │   └── test_pizza.py
+    └── integration/
+        └── test_app.py
 ```
 
 ## Instalación
@@ -41,12 +40,20 @@ python3 -m pip install -r requirements.txt
 python3 app.py
 ```
 
+Abre http://127.0.0.1:5000. El carrito se guarda en SQLite dentro de `instance/` y se identifica por la sesión del navegador. Para conservar la sesión entre reinicios, configura la variable de entorno `SECRET_KEY` con una clave privada estable.
+
 ## Pruebas
 
 ```bash
 python3 -B -m unittest discover -s tests -v
 ```
 
+Las pruebas cubren opciones, cambios de precio, validación, rutas y separación de carritos por sesión.
+
+## Precios
+
+Los precios de ejemplo se definen en `services/pizza.py`. Personal cuesta $8, Mediana $12 y Familiar $18. Ambas masas están incluidas. Los extras tienen su propio precio y se suman al tamaño elegido. El servidor calcula el importe final al agregar la pizza.
+
 ## Estado TDD
 
-Fase roja. Las pruebas describen el comportamiento esperado. La lógica y la interfaz de personalización se completarán en la fase verde.
+Fase verde. Las pruebas unitarias originales pasan y se agregaron pruebas de integración para la aplicación.
