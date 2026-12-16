@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f5f7;
+    color: #333;
+    min-height: 100vh;
+}
+
+.header {
+    background: #c62828;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #c62828;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #a71919;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+
+.search-container input {
+    flex: 1;
+}
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.pedido-header p {
+    color: #777;
+    margin-top: 6px;
+}
+
+.estado {
+    background: #fff0dc;
+    color: #a45b00;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 35px 0 25px;
+    gap: 5px;
+}
+
+.paso {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.circulo {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ddd;
+    color: #777;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+    font-weight: bold;
+}
+
+.paso.completado {
+    color: #278443;
+    font-weight: bold;
+}
+
+.paso.completado .circulo {
+    background: #278443;
+    color: white;
+}
+
+.paso.actual {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.paso.actual .circulo {
+    background: #c62828;
+    color: white;
+    box-shadow: 0 0 0 5px #ffdddd;
+}
+
+.progress-container {
+    height: 10px;
+    width: 100%;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #278443;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.entrega-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    background: #fff4e5;
+    border-radius: 12px;
+}
+
+.entrega-box > span {
+    font-size: 40px;
+}
+
+.entrega-box h3 {
+    margin-bottom: 8px;
+}
+
+.entrega-box p {
+    font-size: 23px;
+    font-weight: bold;
+    color: #c62828;
+}
+
+.entrega-box small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+}
+
+.actualizacion {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #278443;
+}
+
+.indicador {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #278443;
+    margin-right: 5px;
+}
+
+.mensaje {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.exito {
+    color: #278443;
+}
+
+.error {
+    color: #c62828;
+}
+
+.link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #c62828;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    .timeline {
+        gap: 0;
+    }
+
+    .paso {
+        font-size: 10px;
+    }
+
+    .circulo {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .pedido-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .entrega-box p {
+        font-size: 19px;
+    }
+}
