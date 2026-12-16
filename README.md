@@ -1,4 +1,4 @@
-# Forno — Personalización de pizza (HU-01)
+# Artesanal — Personalización de pizza (HU-01)
 
 Aplicación Flask para elegir tamaño, masa e ingredientes adicionales, consultar el precio en tiempo real y añadir la pizza al carrito.
 
