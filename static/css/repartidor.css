@@ -74,3 +74,12 @@ button:focus-visible { outline: 3px solid #bb7e5e; outline-offset: 3px; }
     .payment { flex-wrap: wrap; }
     .status { white-space: normal; }
 }
+a.button-link { display: flex; align-items: center; justify-content: center; border-radius: 10px; font: 700 14px Arial, sans-serif; min-height: 44px; padding: 12px; text-decoration: none; text-align: center; }
+a.button-link:focus-visible { outline: 3px solid #bb7e5e; outline-offset: 3px; }
+button:disabled { opacity: .65; cursor: wait; }
+.empty-card { color: var(--muted); line-height: 1.5; font-size: 14px; }
+.history { margin-top: 26px; }
+.history-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.history-row:last-child { border-bottom: 0; }
+.history-row time { color: var(--muted); }
+.notice[data-error="true"] { color: #942b20; border-color: #dda69c; background: #fff2ef; }
