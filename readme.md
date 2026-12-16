@@ -89,3 +89,21 @@ feature/HU-02
 ## Historia implementada
 
 HU-02: Seguimiento en tiempo real del pedido.
+v
+## 13. Validaciones del sistema
+
+Se consideran las siguientes pruebas para verificar el funcionamiento de la aplicación:
+
+- Verificar que se pueda consultar un pedido existente.
+- Comprobar que se muestre un mensaje cuando el pedido no exista.
+- Validar que los cuatro estados del pedido se visualicen correctamente.
+- Comprobar que los cambios de estado se reflejen automáticamente.
+- Verificar que la hora estimada de entrega se actualice.
+- Comprobar que no se permita actualizar un pedido sin autorización.
+
+## 14. Mantenimiento del proyecto
+
+El código se encuentra organizado en módulos para facilitar su mantenimiento y futuras modificaciones.
+
+Cada componente tiene una responsabilidad específica dentro del sistema de seguimiento de pedidos.
+
