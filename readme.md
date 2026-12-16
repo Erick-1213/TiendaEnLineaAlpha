@@ -1,29 +1,28 @@
+# Artesanal - Personalizacion y seguimiento de pedidos
 
-# HU-02 - Seguimiento en tiempo real del pedido
+Aplicacion de pizzas desarrollada con Python y Flask.
 
-## Descripción
+## Historias implementadas
 
-Sistema de seguimiento de pedidos de pizza desarrollado con Python y Flask.
+### HU-01 - Personalizacion de pizza
 
-Permite a los clientes consultar el estado de sus pedidos y visualizar el avance de preparación y entrega.
+- Seleccion de tamano, masa e ingredientes extra.
+- Cotizacion del precio en tiempo real.
+- Carrito guardado por sesion en SQLite.
+- Validacion de selecciones y extras.
 
-## Historia de usuario
+### HU-02 - Seguimiento en tiempo real
 
-Como cliente que ya realizó un pedido, quiero ver el estado actual de mi orden para saber cuánto tiempo falta aproximadamente y estar atento cuando llegue el repartidor.
+- Consulta de pedidos por numero.
+- Cuatro estados principales:
+  - En preparacion
+  - En horno
+  - En camino
+  - Entregado
+- Actualizacion administrativa autorizada.
+- Hora estimada y contador dinamico.
 
-## Criterios de aceptación
-
-1. Visualización de los cuatro estados principales:
-   - En preparación
-   - En horno
-   - En camino
-   - Entregado
-
-2. Actualización automática del estado en menos de 10 segundos, sin recargar la página.
-
-3. Visualización de una hora estimada de entrega dinámica.
-
-## Tecnologías
+## Tecnologias
 
 - Python
 - Flask
@@ -32,78 +31,45 @@ Como cliente que ya realizó un pedido, quiero ver el estado actual de mi orden 
 - CSS3
 - JavaScript
 
-## Instalación
-
-Clonar el repositorio:
-
-```bash
-git clone URL_DEL_REPOSITORIO
-```
-
-Ingresar al proyecto:
-
-```bash
-cd TiendaEnLineaAlpha
-```
-
-Instalar dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-## Ejecución
-
-Configurar una clave de administrador en PowerShell:
+## Instalacion
 
 ```powershell
-$env:ADMIN_TOKEN="mi-clave-segura"
+python -m pip install -r requirements.txt
 ```
 
-Ejecutar:
+## Ejecucion
 
-```bash
+```powershell
 python app.py
 ```
 
-Abrir en el navegador:
+Abrir:
 
-http://127.0.0.1:5000
+- Personalizacion y carrito: http://127.0.0.1:5000/
+- Seguimiento: http://127.0.0.1:5000/seguimiento
+- Administracion: http://127.0.0.1:5000/admin
 
-Panel administrativo:
+Pedido de prueba: `1001`
 
-http://127.0.0.1:5000/admin
+Clave de demostracion: `cambiar-esta-clave`
 
-## Pedido de prueba
+Para configurar una clave distinta en PowerShell:
 
-Número de pedido: 1001
+```powershell
+$env:ADMIN_TOKEN="mi-clave-segura"
+python app.py
+```
 
-Clave de demostración: cambiar-esta-clave
+## Pruebas
 
-Si se configura ADMIN_TOKEN mediante una variable de entorno, se debe utilizar ese valor en el panel administrativo.
+Pruebas de HU-02:
 
-## Rama de desarrollo
+```powershell
+python -B -m unittest discover -s test -p "*_test.py" -v
+```
 
-feature/HU-02
+Pruebas de HU-01:
 
-## Historia implementada
-
-HU-02: Seguimiento en tiempo real del pedido.
-v
-## 13. Validaciones del sistema
-
-Se consideran las siguientes pruebas para verificar el funcionamiento de la aplicación:
-
-- Verificar que se pueda consultar un pedido existente.
-- Comprobar que se muestre un mensaje cuando el pedido no exista.
-- Validar que los cuatro estados del pedido se visualicen correctamente.
-- Comprobar que los cambios de estado se reflejen automáticamente.
-- Verificar que la hora estimada de entrega se actualice.
-- Comprobar que no se permita actualizar un pedido sin autorización.
-
-## 14. Mantenimiento del proyecto
-
-El código se encuentra organizado en módulos para facilitar su mantenimiento y futuras modificaciones.
-
-Cada componente tiene una responsabilidad específica dentro del sistema de seguimiento de pedidos.
-
+```powershell
+python -B -m unittest discover -s tests -v
+```

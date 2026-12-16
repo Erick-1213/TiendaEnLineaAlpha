@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personaliza tu pizza | Artesanal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/personalizacion.css') }}">
+    <script src="{{ url_for('static', filename='js/personalizacion.js') }}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="nav-inner">
+            <a class="brand" href="/" aria-label="Artesanal, inicio">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>Artesanal <small>Pizzería</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="/seguimiento">Seguimiento</a>
+                <a href="/admin">Administración</a>
+            </nav>
+            <button type="button" id="ver-carrito" class="cart-button">
+                Carrito <span id="contador">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="intro">
+            <p class="eyebrow"><span></span> TU PIZZA A TU GUSTO</p>
+            <h1>Arma tu pizza</h1>
+            <p>Elige tu base, agrega tus ingredientes favoritos y descubre el precio al instante.</p>
+        </div>
+
+        <div class="layout">
+            <form id="pizza-form" class="builder">
+                <fieldset class="section">
+                    <legend><span class="step">01</span> Elige el tamaño</legend>
+                    <div class="choices sizes">
+                        {% for opcion in opciones.tamanos %}
+                        <label class="choice">
+                            <input type="radio" name="tamano" value="{{ opcion.id }}">
+                            <span class="choice-content">
+                                <strong>{{ opcion.nombre }}</strong>
+                                <small>$ {{ "%.2f"|format(opcion.centavos / 100) }}</small>
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <fieldset class="section">
+                    <legend><span class="step">02</span> Elige la masa</legend>
+                    <div class="choices doughs">
+                        {% for opcion in opciones.masas %}
+                        <label class="choice">
+                            <input type="radio" name="masa" value="{{ opcion.id }}">
+                            <span class="choice-content">
+                                <strong>{{ opcion.nombre }}</strong>
+                                <small>Incluida</small>
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <fieldset class="section">
+                    <legend><span class="step">03</span> Ingredientes extra</legend>
+                    <p class="hint">Selecciona los que quieras agregar.</p>
+                    <div class="extras">
+                        {% for opcion in opciones.extras %}
+                        <label class="extra">
+                            <input type="checkbox" name="extras" value="{{ opcion.id }}">
+                            <span>{{ opcion.nombre }}</span>
+                            <small>+ $ {{ "%.2f"|format(opcion.centavos / 100) }}</small>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <button id="agregar" class="primary" type="submit" disabled>Agregar al carrito</button>
+                <p id="mensaje" class="message" role="status" aria-live="polite">
+                    Selecciona un tamaño y una masa para continuar.
+                </p>
+            </form>
+
+            <aside class="summary" aria-label="Resumen de pizza">
+                <div class="summary-body">
+                    <p class="eyebrow">RESUMEN DEL PEDIDO</p>
+                    <h2>Tu pizza</h2>
+                    <p id="resumen-seleccion" class="hint">Aún no has elegido una base.</p>
+                    <div class="total">
+                        <span>Precio total</span>
+                        <strong id="total" aria-live="polite">$ 0.00</strong>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <dialog id="carrito-dialog">
+        <div class="dialog-head">
+            <h2>Tu carrito</h2>
+            <button type="button" id="cerrar-carrito" aria-label="Cerrar carrito">Cerrar</button>
+        </div>
+        <div id="lista-carrito"></div>
+    </dialog>
+</body>
+</html>

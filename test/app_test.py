@@ -25,6 +25,16 @@ class AppTest(unittest.TestCase):
 
         app.config.update(TESTING=True)
         app.config.update(PROPAGATE_EXCEPTIONS=True)
+        app.config.update(ADMIN_TOKEN="cambiar-esta-clave")
+        app.config.update(
+            DATABASE=os.path.join(
+                self.directorio_temporal.name,
+                "tienda_test.sqlite3"
+            )
+        )
+        app.config.update(
+            PEDIDOS_DATABASE=database.DATABASE
+        )
         self.app = app.test_client()
         self.token = "cambiar-esta-clave"
         app_module.ADMIN_TOKEN = self.token
@@ -33,10 +43,16 @@ class AppTest(unittest.TestCase):
         self.directorio_temporal.cleanup()
 
     def test_pagina_de_seguimiento_responde_ok(self):
-        respuesta = self.app.get("/")
+        respuesta = self.app.get("/seguimiento")
 
         self.assertEqual(respuesta.status_code, 200)
         self.assertIn(b"Seguimiento de tu pedido", respuesta.data)
+
+    def test_pagina_personalizacion_es_la_inicio(self):
+        respuesta = self.app.get("/")
+
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertIn(b"Arma tu pizza", respuesta.data)
 
     def test_pagina_administrativa_responde_ok(self):
         respuesta = self.app.get("/admin")
