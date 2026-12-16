@@ -4,3 +4,6 @@ __pycache__/
 venv/
 Artesanal_HU04_GREEN_integracion.zip
 Artesanal_HU04_GREEN_integracion/
+
+.coverage
+htmlcov/
