@@ -1,9 +1,16 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .DS_Store
 *.egg-info/
 build/
 dist/
 instance/
 .env
+*.sqlite3
+pedidos.db
+.coverage
+htmlcov/
+Artesanal_HU04_GREEN_integracion.zip
+Artesanal_HU04_GREEN_integracion/

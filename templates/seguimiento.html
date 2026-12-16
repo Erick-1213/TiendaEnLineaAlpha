@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seguimiento de pedido | Pizza Express</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🍕 Pizza Express</h1>
+        <p>Seguimiento de tu pedido</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Consulta tu pedido</h2>
+
+            <form id="formPedido">
+                <label for="pedidoId">Número de pedido</label>
+
+                <div class="search-container">
+                    <input
+                        type="number"
+                        id="pedidoId"
+                        value="1001"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">
+                        Consultar
+                    </button>
+                </div>
+            </form>
+
+        </section>
+
+        <section class="card" id="contenidoPedido" hidden>
+
+            <div class="pedido-header">
+                <div>
+                    <h2>Pedido #<span id="numeroPedido"></span></h2>
+                    <p id="nombreCliente"></p>
+                </div>
+
+                <span id="estadoActual" class="estado">
+                    Cargando...
+                </span>
+            </div>
+
+            <h3>Estado de tu pedido</h3>
+
+            <div class="timeline" id="timeline">
+
+                <div class="paso" data-estado="En preparación">
+                    <div class="circulo">1</div>
+                    <p>En preparación</p>
+                </div>
+
+                <div class="paso" data-estado="En horno">
+                    <div class="circulo">2</div>
+                    <p>En horno</p>
+                </div>
+
+                <div class="paso" data-estado="En camino">
+                    <div class="circulo">3</div>
+                    <p>En camino</p>
+                </div>
+
+                <div class="paso" data-estado="Entregado">
+                    <div class="circulo">4</div>
+                    <p>Entregado</p>
+                </div>
+
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="barraProgreso"></div>
+            </div>
+
+            <div class="entrega-box">
+                <span>🛵</span>
+
+                <div>
+                    <h3>Hora estimada de entrega</h3>
+                    <p id="horaEntrega">Calculando...</p>
+                    <small id="contador"></small>
+                </div>
+            </div>
+
+            <p class="actualizacion">
+                <span class="indicador"></span>
+                Actualización automática activada
+            </p>
+
+            <p id="mensaje" class="mensaje"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Pizza Express - Gracias por tu compra ❤️</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/seguimiento.js') }}"></script>
+
+</body>
+</html>
