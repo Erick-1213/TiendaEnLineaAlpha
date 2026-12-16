@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrar pedidos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🍕 Pizza Express</h1>
+        <p>Panel de actualización de pedidos</p>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Actualizar pedido</h2>
+
+            <form id="formAdmin">
+
+                <label for="adminPedido">Número de pedido</label>
+
+                <input
+                    type="number"
+                    id="adminPedido"
+                    value="1001"
+                    min="1"
+                    required
+                >
+
+                <label for="adminToken">Clave de administrador</label>
+
+                <input
+                    type="password"
+                    id="adminToken"
+                    placeholder="Ingresa la clave"
+                    required
+                >
+
+                <label for="nuevoEstado">Nuevo estado</label>
+
+                <select id="nuevoEstado" required>
+                    <option value="En preparación">En preparación</option>
+                    <option value="En horno">En horno</option>
+                    <option value="En camino">En camino</option>
+                    <option value="Entregado">Entregado</option>
+                </select>
+
+                <button type="submit">
+                    Actualizar pedido
+                </button>
+
+            </form>
+
+            <p id="resultadoAdmin" class="mensaje"></p>
+
+            <a href="/" class="link">Volver al seguimiento</a>
+
+        </section>
+
+    </main>
+
+    <script>
+        const form = document.getElementById("formAdmin");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const id = document.getElementById("adminPedido").value;
+            const token = document.getElementById("adminToken").value;
+            const estado = document.getElementById("nuevoEstado").value;
+            const resultado = document.getElementById("resultadoAdmin");
+
+            try {
+                const respuesta = await fetch(
+                    `/api/pedidos/${id}/estado`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-Admin-Token": token
+                        },
+                        body: JSON.stringify({ estado: estado })
+                    }
+                );
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(datos.error || "No se pudo actualizar");
+                }
+
+                resultado.textContent =
+                    "¡Pedido actualizado a: " + estado + "!";
+
+                resultado.className = "mensaje exito";
+
+            } catch (error) {
+                resultado.textContent = error.message;
+                resultado.className = "mensaje error";
+            }
+        });
+    </script>
+
+</body>
+</html>
