@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entregas | Artesanal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/repartidor.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <div>
+                    <span class="brand-name">Artesanal</span>
+                    <span class="brand-description">Pizzería</span>
+                </div>
+            </div>
+            <span class="header-label">Panel del repartidor</span>
+        </div>
+    </header>
+    <main>
+        <div class="intro">
+            <h1>Entregas a domicilio</h1>
+            <p>Consulta los pedidos listos, revisa la dirección y organiza tus entregas.</p>
+        </div>
+        <div class="notice" role="status" id="mensaje">Modo de demostración (RED): los pedidos son ficticios y las acciones aún no están implementadas.</div>
+        <div class="dashboard">
+            <section aria-labelledby="disponibles">
+                <div class="section-heading">
+                    <h2 id="disponibles">Pedidos disponibles</h2>
+                    <span class="counter">2 pedidos</span>
+                </div>
+                <article class="card">
+                    <div class="card-heading">
+                        <div><span class="muted">Pedido</span><h3>#001</h3></div>
+                        <span class="status ready">Listo para entrega</span>
+                    </div>
+                    <dl class="details">
+                        <div><dt>Cliente</dt><dd>Cliente de ejemplo 1</dd></div>
+                        <div><dt>Dirección</dt><dd>Av. Amazonas, Quito (ejemplo)</dd></div>
+                        <div><dt>Contacto</dt><dd>09XX XXX XXX</dd></div>
+                        <div><dt>Pago</dt><dd>Contra entrega</dd></div>
+                    </dl>
+                    <div class="payment">
+                        <div><span>Monto a cobrar</span><strong>$15.00</strong></div>
+                        <div><span>Recibe $20.00</span><b>Cambio: $5.00</b></div>
+                    </div>
+                    <div class="actions">
+                        <button type="button" class="secondary" data-action="Abrir el mapa">Ver mapa</button>
+                        <button type="button" class="primary" data-action="Tomar el pedido">Tomar pedido</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-heading">
+                        <div><span class="muted">Pedido</span><h3>#002</h3></div>
+                        <span class="status ready">Listo para entrega</span>
+                    </div>
+                    <dl class="details">
+                        <div><dt>Cliente</dt><dd>Cliente de ejemplo 2</dd></div>
+                        <div><dt>Dirección</dt><dd>Av. 6 de Diciembre, Quito (ejemplo)</dd></div>
+                        <div><dt>Contacto</dt><dd>09XX XXX XXX</dd></div>
+                        <div><dt>Pago</dt><dd>Pagado en línea</dd></div>
+                    </dl>
+                    <div class="payment paid"><div><span>Monto a cobrar</span><strong>$0.00</strong></div><b>Pago confirmado</b></div>
+                    <div class="actions">
+                        <button type="button" class="secondary" data-action="Abrir el mapa">Ver mapa</button>
+                        <button type="button" class="primary" data-action="Tomar el pedido">Tomar pedido</button>
+                    </div>
+                </article>
+            </section>
+            <aside aria-labelledby="actual">
+                <div class="section-heading"><h2 id="actual">Entrega actual</h2></div>
+                <article class="card active-card">
+                    <div class="active-banner">
+                        <span class="status transit">En camino</span>
+                        <div class="route-label">Pedido #003</div>
+                        <h3>Próxima entrega</h3>
+                    </div>
+                    <div class="active-content">
+                        <dl class="details">
+                            <div><dt>Cliente</dt><dd>Cliente de ejemplo 3</dd></div>
+                            <div><dt>Dirección</dt><dd>Av. Colón, Quito (ejemplo)</dd></div>
+                            <div><dt>Contacto</dt><dd>09XX XXX XXX</dd></div>
+                            <div><dt>Pago</dt><dd>Contra entrega</dd></div>
+                        </dl>
+                        <div class="payment">
+                            <div><span>Monto a cobrar</span><strong>$18.00</strong></div>
+                            <div><span>Recibe $20.00</span><b>Cambio: $2.00</b></div>
+                        </div>
+                        <button type="button" class="secondary wide" data-action="Abrir el mapa">Ver mapa</button>
+                        <button type="button" class="primary wide" data-action="Confirmar la entrega">Marcar como entregado</button>
+                    </div>
+                </article>
+            </aside>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/repartidor.js') }}"></script>
+</body>
+</html>

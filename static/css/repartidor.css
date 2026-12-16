@@ -1,0 +1,76 @@
+:root {
+    --cream: #f6efe4;
+    --paper: #fffdf9;
+    --ink: #30271f;
+    --muted: #746a60;
+    --red: #b33b2b;
+    --red-dark: #942b20;
+    --line: #e9dfd1;
+    --green: #456b43;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-content { max-width: 1200px; margin: auto; padding: 18px 34px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; border: 2px solid #d7a391; font: bold 29px Georgia, serif; }
+.brand-name { display: block; font: bold 29px Georgia, serif; }
+.brand-description { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; font-weight: bold; letter-spacing: 2px; margin-top: 3px; }
+.header-label { padding: 10px 14px; border: 1px solid var(--line); border-radius: 24px; font-size: 14px; font-weight: bold; }
+main { max-width: 1200px; padding: 42px 34px 48px; margin: auto; }
+h1,h2,h3,p { margin: 0; }
+h1 { font: 700 clamp(2.6rem, 5vw, 4rem)/1.08 Georgia, serif; letter-spacing: -1.8px; }
+.intro p { margin-top: 12px; color: var(--muted); line-height: 1.6; font-size: 16px; }
+.notice { margin: 20px 0 26px; padding: 13px 16px; color: #76402e; background: #fff9ed; border: 1px solid #e7c7aa; border-radius: 10px; font-size: 13px; line-height: 1.5; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+h2 { font-size: 19px; }
+.counter, .muted { color: var(--muted); font-size: 13px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 4px 12px #3a221609; padding: 24px; margin-bottom: 18px; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-heading h3 { font: bold 29px Georgia, serif; margin-top: 3px; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; border-radius: 30px; padding: 8px 11px; white-space: nowrap; }
+.status::before { content: ""; background: currentColor; border-radius: 50%; width: 7px; height: 7px; }
+.ready { color: #375c34; background: #e9f1e4; }
+.transit { background: #fff0d8; color: #825321; }
+.details { margin: 20px 0; display: grid; gap: 11px; }
+.details div { display: grid; grid-template-columns: 88px 1fr; gap: 10px; font-size: 14px; line-height: 1.4; }
+dt { color: var(--muted); } dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.payment { padding: 16px; border-radius: 12px; background: #f7eee1; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 16px; }
+.payment span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.payment strong { font-size: 25px; color: var(--red); font-weight: 800; }
+.payment b { font-size: 13px; }
+.paid { background: #eff3e9; }
+.paid strong, .paid b { color: var(--green); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button { border-radius: 10px; font: 700 14px Arial, sans-serif; cursor: pointer; padding: 12px; border: 1px solid transparent; min-height: 44px; transition: background .15s; }
+button:focus-visible { outline: 3px solid #bb7e5e; outline-offset: 3px; }
+.primary { background: var(--red); color: white; }
+.primary:hover { background: var(--red-dark); }
+.secondary { border: 1px solid #d8cab9; background: var(--paper); color: var(--ink); }
+.secondary:hover { background: #f4ebe1; }
+.active-card { overflow: hidden; padding: 0; }
+.active-banner { background: #edc592; padding: 24px; }
+.route-label { margin: 18px 0 6px; font-size: 13px; font-weight: 700; color: #704731; }
+.active-banner h3 { font: bold 32px/1.12 Georgia, serif; }
+.active-content { padding: 24px; }
+.active-content .details { margin-top: 0; }
+.wide { width: 100%; margin-top: 8px; }
+@media (max-width: 800px) {
+    .dashboard { grid-template-columns: 1fr; }
+    main { padding: 28px 18px 32px; }
+    .header-content { padding: 16px 18px; }
+    .header-label { font-size: 11px; }
+    .brand-name { font-size: 24px; }
+    .brand-mark { width: 38px; height: 38px; font-size: 24px; }
+}
+@media (max-width: 420px) {
+    .card, .active-content { padding: 17px; }
+    .active-card { padding: 0; }
+    .payment { flex-wrap: wrap; }
+    .status { white-space: normal; }
+}

@@ -1,0 +1,89 @@
+test_generar_enlace_mapa (unit.test_repartidor.TestRepartidor.test_generar_enlace_mapa) ... FAIL
+test_marcar_pedido_entregado (unit.test_repartidor.TestRepartidor.test_marcar_pedido_entregado) ... FAIL
+test_obtener_datos_entrega (unit.test_repartidor.TestRepartidor.test_obtener_datos_entrega) ... FAIL
+test_pago_contra_entrega (unit.test_repartidor.TestRepartidor.test_pago_contra_entrega) ... FAIL
+test_pago_sin_cambio_especificado (unit.test_repartidor.TestRepartidor.test_pago_sin_cambio_especificado) ... FAIL
+test_pedido_pagado_en_linea (unit.test_repartidor.TestRepartidor.test_pedido_pagado_en_linea) ... FAIL
+test_rechazar_pedido_en_preparacion (unit.test_repartidor.TestRepartidor.test_rechazar_pedido_en_preparacion) ... FAIL
+test_registrar_hora_entrega (unit.test_repartidor.TestRepartidor.test_registrar_hora_entrega) ... FAIL
+test_tomar_pedido_listo (unit.test_repartidor.TestRepartidor.test_tomar_pedido_listo) ... FAIL
+
+======================================================================
+FAIL: test_generar_enlace_mapa (unit.test_repartidor.TestRepartidor.test_generar_enlace_mapa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 46, in test_generar_enlace_mapa
+    self.assertEqual(generar_enlace_mapa(self.pedido["direccion"]), esperado)
+AssertionError: None != 'https://www.google.com/maps/search/?api=1&query=Av.+Amazonas%2C+Quito'
+
+======================================================================
+FAIL: test_marcar_pedido_entregado (unit.test_repartidor.TestRepartidor.test_marcar_pedido_entregado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 62, in test_marcar_pedido_entregado
+    self.assertEqual(self.pedido["estado"], "Entregado")
+AssertionError: 'En camino' != 'Entregado'
+- En camino
++ Entregado
+
+
+======================================================================
+FAIL: test_obtener_datos_entrega (unit.test_repartidor.TestRepartidor.test_obtener_datos_entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 39, in test_obtener_datos_entrega
+    self.assertEqual(obtener_datos_entrega(self.pedido), esperado)
+AssertionError: None != {'direccion': 'Av. Amazonas, Quito', 'tel[49 chars]ega'}
+
+======================================================================
+FAIL: test_pago_contra_entrega (unit.test_repartidor.TestRepartidor.test_pago_contra_entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 49, in test_pago_contra_entrega
+    self.assertEqual(obtener_cobro(self.pedido), {"monto": 15, "cambio": 5})
+AssertionError: None != {'monto': 15, 'cambio': 5}
+
+======================================================================
+FAIL: test_pago_sin_cambio_especificado (unit.test_repartidor.TestRepartidor.test_pago_sin_cambio_especificado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 57, in test_pago_sin_cambio_especificado
+    self.assertEqual(obtener_cobro(self.pedido), {"monto": 15, "cambio": None})
+AssertionError: None != {'monto': 15, 'cambio': None}
+
+======================================================================
+FAIL: test_pedido_pagado_en_linea (unit.test_repartidor.TestRepartidor.test_pedido_pagado_en_linea)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 53, in test_pedido_pagado_en_linea
+    self.assertEqual(obtener_cobro(self.pedido), {"monto": 0, "cambio": 0})
+AssertionError: None != {'monto': 0, 'cambio': 0}
+
+======================================================================
+FAIL: test_rechazar_pedido_en_preparacion (unit.test_repartidor.TestRepartidor.test_rechazar_pedido_en_preparacion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 31, in test_rechazar_pedido_en_preparacion
+    self.assertIs(tomar_pedido(self.pedido), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_registrar_hora_entrega (unit.test_repartidor.TestRepartidor.test_registrar_hora_entrega)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 67, in test_registrar_hora_entrega
+    self.assertIsInstance(self.pedido.get("hora_entrega"), datetime)
+AssertionError: None is not an instance of <class 'datetime.datetime'>
+
+======================================================================
+FAIL: test_tomar_pedido_listo (unit.test_repartidor.TestRepartidor.test_tomar_pedido_listo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/ef4f44734e0c/Artesanal_HU04_RED/tests/unit/test_repartidor.py", line 27, in test_tomar_pedido_listo
+    self.assertIs(tomar_pedido(self.pedido), True)
+AssertionError: None is not True
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+FAILED (failures=9)
